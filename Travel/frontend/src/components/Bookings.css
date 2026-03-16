@@ -1,0 +1,114 @@
+/* Main select dropdown style */
+.custom-select {
+  -webkit-appearance: none; /* Remove default look in Chrome/Safari */
+  -moz-appearance: none;    /* Firefox */
+  appearance: none;         /* Modern browsers */
+  border: none;
+  outline: none;
+  background-color: #ffffff;              /* white background */
+  color: #333;                            /* dark text */
+  font-family: 'Poppins', sans-serif;     /* modern font */
+  padding: 8px 12px;
+  border: none;                           /* remove border */
+  border-radius: 8px;                     /* rounded corners */
+  outline: none;                          /* remove blue outline */
+  cursor: pointer;
+  transition: box-shadow 0.2s ease;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);  /* subtle shadow for depth */
+}
+
+/* Hover effect */
+.custom-select:hover {
+  box-shadow: 0 3px 8px rgba(253, 216, 53, 0.4); /* golden glow */
+}
+
+/* Focus effect */
+.custom-select:focus {
+  box-shadow: 0 0 0 2px rgba(253, 216, 53, 0.6); /* focus ring */
+}
+
+/* Dropdown options styling */
+.custom-select option {
+  background-color: #ffffff;
+  color: #333;
+  font-family: 'Poppins', sans-serif;
+  padding: 8px;
+  border: none;
+}
+
+/* Hover + selected styles for options */
+.custom-select option:hover {
+  background-color: #fdd835;
+  color: #000;
+}
+
+.custom-select option:checked {
+  background-color: #ffec80 !important;
+  color: #000;
+}
+
+/* Container to position suggestions */
+.guest-search-container {
+  position: relative;
+  flex: 1 1 250px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  border-radius: 8px;
+}
+
+/* Input field style */
+.guest-search-input {
+  width: 100%;
+  padding: 8px 12px;
+  background-color: #fff;
+  color: #333;
+  font-family: 'Poppins', sans-serif;
+
+  border: none !important;           /* remove all borders */
+  outline: none !important;          /* remove focus outline */
+  border-radius: 8px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15); /* subtle depth */
+
+  transition: box-shadow 0.2s ease;
+}
+
+.guest-search-input:focus {
+  box-shadow: 0 0 0 2px rgba(253, 216, 53, 0.6); /* focus effect */
+}
+
+/* Suggestions dropdown */
+.guest-suggestions {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+
+  background: #fff;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+  border-radius: 8px;
+  max-height: 150px;
+  overflow-y: auto;
+
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+  z-index: 100;
+}
+
+/* Suggestion item */
+.guest-suggestions li {
+  padding: 8px 12px;
+  cursor: pointer;
+  border-bottom: 1px solid #f0f0f0;
+  color: #333;
+  font-family: 'Poppins', sans-serif;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.guest-suggestions li:hover {
+  background-color: #fdd835; /* golden hover */
+  color: #000;
+}
+
+.guest-suggestions li:last-child {
+  border-bottom: none;
+}

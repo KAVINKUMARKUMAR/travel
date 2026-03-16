@@ -1,0 +1,184 @@
+.car-card {
+  background-color: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  overflow: hidden;
+  margin-bottom: 20px;
+  width: 100%;
+  max-width: 335px;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+.car-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+}
+
+.car-image-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.car-card-content {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.car-card-content h3 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.car-stars {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: #666;
+}
+
+.assured-badge {
+  background-color: #e1f5fe;
+  color: #f3a712;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  width: fit-content;
+}
+
+.car-pricing {
+  font-size: 14px;
+  color: #444;
+}
+
+.car-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.select-btn {
+  padding: 8px 14px;
+  background-color: #f3a712;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background-color 0.3s ease;
+}
+
+.select-btn:hover {
+  background-color: #015a8f;
+}
+
+/* Fade-in animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px);}
+  to { opacity: 1; transform: translateY(0);}
+}
+
+.filter-editor-container {
+  min-height: 100vh;
+  padding: 71px;
+  background: linear-gradient(120deg, #fff2c4 0%, #f1e6b1 100%); /* light gray background */
+  display: flex;
+  justify-content: center;
+}
+
+.filter-content {
+  width: 100%;
+  max-width: 1400px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  font-family: "Segoe UI", Tahoma, sans-serif;
+}
+
+.filter-bar {
+  background: linear-gradient(120deg, #ffffff 0%, #ffffff 100%);
+  border-radius: 10px;
+  padding: 20px;
+  border-left: 4px solid #f3a712;
+  
+  /* GRID LAYOUT */
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+}
+
+.filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.filter-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #f3a712;
+}
+
+.filter-info {
+  font-size: 12px;
+  color: #666;
+}
+
+.filter-bar select,
+.filter-bar input {
+  border: 1px solid #ccc;
+  outline: none;
+  background-color: #fff;
+  padding: 8px 10px;
+  font-size: 15px;
+  border-radius: 6px;
+  color: #333;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.filter-bar select:focus,
+.filter-bar input:focus {
+  border-color: #f3a712;
+  background-color: #f0f8ff; /* light blue focus highlight */
+}
+
+/* Section Background Colors for grouping */
+.trip-section {
+  background-color: #e3f2fd;
+  padding: 10px;
+  border-radius: 6px;
+}
+
+.date-section {
+  background-color: #fff8e1;
+  padding: 10px;
+  border-radius: 6px;
+}
+
+.price-section {
+  background-color: #e8f5e9;
+  padding: 10px;
+  border-radius: 6px;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .filter-bar {
+    grid-template-columns: 1fr;
+  }
+}

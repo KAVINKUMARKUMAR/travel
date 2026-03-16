@@ -1,0 +1,235 @@
+/* =====================
+   Booking Page Container
+===================== */
+.hotel-container {
+  background-color: #ffffff;
+  font-family: 'Poppins', sans-serif;
+  color: #333;
+  max-width: 1562px;
+  margin: 0 auto;
+  padding: 45px 40px;
+}
+
+/* Page Title */
+.hotel-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #fdd835;
+  margin-bottom: 20px;
+  animation: fadeInDown 0.8s ease;
+}
+
+/* =====================
+   Layout Wrapper
+===================== */
+.details-form-wrapper {
+  display: flex;
+  gap: 40px;
+  margin-top: 30px;
+  animation: fadeInUp 0.8s ease;
+}
+
+@media (max-width: 900px) {
+  .details-form-wrapper {
+    flex-direction: column;
+  }
+}
+
+/* =====================
+   Hotel Info Table
+===================== */
+.hotel-info-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 8px;
+  background-color: #fff;
+  font-size: 1rem;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.1);
+  border-radius: 10px;
+  padding: 20px;
+  animation: fadeInLeft 0.8s ease forwards;
+}
+
+.hotel-info-table td {
+  padding: 10px 15px;
+}
+
+.hotel-info-table tr td:first-child {
+  font-weight: 600;
+  color: #555;
+  width: 150px;
+}
+
+.hotel-info-table tr td:last-child {
+  color: #222;
+}
+
+.total-row td {
+  font-weight: 700;
+  color: #f57c00;
+}
+
+/* =====================
+   Section Headings
+===================== */
+.user-info-section h2,
+.payment-section h2,
+.success-section h2 {
+  color: #fdd835;
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+/* =====================
+   User Info Form
+===================== */
+.user-info-form {
+  background-color: #fff;
+  padding: 20px;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.1);
+  border-radius: 10px;
+  animation: fadeInRight 0.8s ease;
+}
+
+.user-info-form .form-group {
+  margin-bottom: 16px;
+}
+
+.user-info-form label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #444;
+}
+
+.user-info-form input {
+  width: 100%;
+  padding: 10px 12px;
+  border: none;
+  outline: none;
+  border-radius: 6px;
+  background-color: #fff;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  font-size: 1rem;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.user-info-form input:focus {
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+  transform: translateY(-1px);
+}
+
+/* Inline aadhar group */
+.aadhar-group {
+  display: flex;
+  gap: 8px;
+}
+
+.form-error {
+  color: red;
+  font-weight: 600;
+  margin-top: 5px;
+}
+
+/* =====================
+   Buttons
+===================== */
+.availability-button {
+  margin-top: 12px;
+  background-color: #fdd835;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 10px;
+  font-weight: 700;
+  margin-left:100px;
+  font-size: 1.1rem;
+  color: #111;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.availability-button[disabled] {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.availability-button:hover:not([disabled]),
+.availability-button:focus:not([disabled]) {
+  background-color: #ffc107;
+  transform: scale(1.05);
+}
+
+/* =====================
+   Payment Status
+===================== */
+.payment-success {
+  color: green;
+  font-weight: 600;
+  margin-top: 10px;
+}
+
+.payment-error {
+  color: red;
+  font-weight: 600;
+  margin-top: 10px;
+}
+
+.hotel-overview {
+  background-color: #fff;
+  padding: 24px 30px;
+  margin-bottom: 25px;
+  text-align: center;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+  animation: fadeInDown 0.8s ease;
+}
+
+.hotel-image-overview {
+  min-width: 1387px;
+  height: 443px;
+  border-radius: 12px;
+  margin-bottom: 16px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  object-fit: cover;
+}
+
+.overview-heading {
+  color: #fdd835;
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.hotel-description {
+  color: #444;
+  font-size: 1.1rem;
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.5;
+}
+
+
+/* =====================
+   Animations
+===================== */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInLeft {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeInRight {
+  from { opacity: 0; transform: translateX(20px); }
+  to { opacity: 1; transform: translateX(0); }
+}

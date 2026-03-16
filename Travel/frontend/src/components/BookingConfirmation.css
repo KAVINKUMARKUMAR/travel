@@ -1,0 +1,243 @@
+/* Main container */
+.bc-container {
+  font-family: 'Segoe UI', sans-serif;
+  max-width: 1596px;
+  margin: auto;
+}
+
+/* Top bar */
+.bc-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #111;
+  padding: 12px 20px;
+  color: #fff;
+  border-bottom: 2px solid #ffd700;
+  height: 52px;
+}
+
+.bc-back-btn {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 20px;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.bc-back-btn:hover {
+  color: #ffd700;
+}
+
+.hey{
+  margin-right: 1244px;
+}
+
+.bc-pay-btn {
+  background: #ffd700;
+  color: #fff;
+  border: none;
+  padding: 10px 24px;
+  cursor: pointer;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: background 0.25s ease;
+  margin-left: 527px;
+
+}
+
+.bc-pay-btn:hover:not(:disabled) {
+  background: #ffd700;
+}
+
+.bc-pay-btn:disabled {
+  background: #ffd700;
+  cursor: not-allowed;
+}
+
+/* Divider */
+.bc-divider {
+  margin: 0;
+  border-color: #ddd;
+}
+
+/* Booking Details */
+.bc-booking-details {
+  margin-top: 16px;
+  padding: 16px;
+  background: #fff;
+  border-radius: 8px;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #333;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+}
+
+.bc-booking-details div {
+  margin-bottom: 6px;
+}
+
+/* Timer section */
+.bc-timer-section {
+  display: flex;
+  justify-content: space-between;
+  background-color: #fff9c4;
+  padding: 14px 24px;
+  align-items: center;
+  margin-top: 20px;
+  border-radius: 8px;
+  border-left: 4px solid #fbc02d;
+}
+
+.bc-timer-text {
+  font-weight: bold;
+  font-size: 1rem;
+}
+
+.bc-timer-subtext {
+  font-size: 0.85rem;
+  color: #555;
+  margin-left: 953px;
+}
+
+.bc-timer-countdown {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #d32f2f;
+  font-family: monospace;
+}
+
+/* Payment Container */
+.bc-payment-container {
+  display: flex;
+  margin-top: 20px;
+  gap: 20px;
+}
+
+.bc-payment-options,
+.bc-payment-details {
+  box-sizing: border-box;
+  padding: 20px;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+/* Left column */
+.bc-payment-options {
+  width: 50%;
+}
+
+.bc-payment-options h3 {
+  margin-bottom: 12px;
+  color: #333;
+}
+
+/* Right column */
+.bc-payment-details {
+  width: 50%;
+  min-height: 320px;
+}
+
+.bc-pay-option {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  border: 1px solid #eee;
+  margin-bottom: 10px;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+.bc-pay-option:hover {
+  background: #f9f9f9;
+  border-color: #ccc;
+}
+
+.bc-pay-option.active {
+  border: 2px solid #ffd700;
+  font-weight: bold;
+  background: #e8f5e9;
+}
+
+.bc-pay-option img {
+  width: 40px;
+  margin-right: 12px;
+}
+
+/* UPI & bank list */
+.bc-list {
+  margin-top: 12px;
+}
+
+.bc-list-item {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 6px;
+  transition: background 0.2s ease;
+}
+
+.bc-list-item:hover {
+  background: #f3f4f6;
+}
+
+.bc-list-item.active {
+  background: #e8f5e9;
+  font-weight: bold;
+  border: 1px solid #ffd700;
+}
+
+.bc-list-item img {
+  width: 40px;
+  margin-right: 12px;
+}
+
+/* Inputs */
+.bc-input {
+  width: 100%;
+  padding: 8px;
+  margin-bottom: 12px;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+}
+
+.bc-input:focus {
+  outline: none;
+  border-color: #ffd700;
+  box-shadow: 0 0 0 2px rgba(13,110,253,0.2);
+}
+
+.bc-input-row {
+  display: flex;
+  gap: 12px;
+}
+
+.bc-checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #666;
+}
+
+.bc-amount {
+  color: #666;
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+  .bc-payment-container {
+    flex-direction: column;
+  }
+  .bc-payment-options,
+  .bc-payment-details {
+    width: 100%;
+  }
+}

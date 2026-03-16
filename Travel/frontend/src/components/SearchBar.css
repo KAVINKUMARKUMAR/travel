@@ -1,0 +1,157 @@
+.searchbar-container {
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+  user-select: none;
+  padding: 18px 24px;
+  border-radius: 24px;
+  background-color: white;
+
+  /* New soft shadow instead of borders */
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+
+  box-sizing: border-box;
+  position: relative;
+  bottom: 55px;
+
+  /* Fade-in + slight slide effect */
+  opacity: 0;
+  transform: translateY(-10px);
+  animation: fadeSlideIn 0.5s ease forwards;
+}
+
+@keyframes fadeSlideIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.searchbar-input-wrapper {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  min-width: 150px;
+  position: relative;
+}
+
+.searchbar-label {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #555;
+  user-select: none;
+}
+
+/* Base input/option/date picker style - clean, white, no border */
+.searchbar-input,
+.searchbar-container select,
+.searchbar-container textarea {
+  width: 100%;
+  font-size: 16px;
+  padding: 10px 14px;
+  background-color: #fff;
+
+  border: none !important; /* remove any browser border */
+  outline: none !important; /* remove outline */
+
+  border-radius: 12px;
+
+  /* soft shadow */
+  box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+  box-sizing: border-box;
+
+  transition: box-shadow 0.3s ease, transform 0.2s ease;
+}
+
+/* Remove all browser default styles for date inputs */
+.searchbar-container input[type="date"] {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+}
+
+/* Focus glow for all inputs/selects/textareas in SearchBar */
+.searchbar-input:focus,
+.searchbar-container select:focus,
+.searchbar-container textarea:focus {
+  outline: none !important;
+  border: none !important;
+  background-color: #fff;
+  box-shadow: 0 4px 12px rgba(255, 215, 0, 0.6);
+  transform: translateY(-2px);
+}
+
+/* List of suggestions */
+.suggestions-list {
+  position: absolute;
+  top: 105%;
+  left: 0;
+  right: 0;
+  max-height: 220px;
+  background-color: #fff;
+  border-radius: 12px;
+  overflow-y: auto;
+  margin-top: 4px;
+  padding: 0;
+  list-style: none;
+  z-index: 1000;
+  box-sizing: border-box;
+
+  /* soft floating shadow */
+  box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+
+  animation: fadeSlideIn 0.3s ease forwards;
+}
+
+.suggestion-item {
+  cursor: pointer;
+  padding: 10px 14px;
+  font-size: 16px;
+  color: #333;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.suggestion-item:hover {
+  background-color: #fdd835;
+  transform: translateX(4px);
+}
+
+.no-scrollbar {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE and Edge */
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none; /* Chrome, Safari */
+}
+
+/* Search Button with glow animation */
+.searchbar-button {
+  font-size: 16px;
+  font-weight: 600;
+  padding: 12px 26px;
+  border-radius: 20px;
+  border: none;
+  background-color: #ffd700;
+  color: #333;
+  cursor: pointer;
+  outline: none;
+  user-select: none;
+  flex-shrink: 0;
+  min-width: 120px;
+  position:relative;
+  top: 26px;
+  /* soft button shadow */
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+  transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+.searchbar-button:hover {
+  background-color: #e6b800;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0,0,0,0.2);
+}

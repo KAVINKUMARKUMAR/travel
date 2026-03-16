@@ -1,0 +1,191 @@
+/* Reset */
+* {
+  box-sizing: border-box;
+}
+
+body, html {
+  margin: 0;
+  padding: 0;
+  font-family: 'Georgia', serif;
+  background-color: #f7f9fc;
+  color: #333;
+}
+
+/* Modal container */
+.modal {
+  position: fixed;
+  top: 5vh;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  max-width: 900px;
+  max-height: 90vh;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+  padding: 2rem 2.5rem;
+  overflow-y: auto;
+  z-index: 1000;
+}
+
+/* Form */
+.add-hotel-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.8rem;
+}
+
+/* Fieldset */
+fieldset {
+  border: 1px solid #cad1d7;
+  border-radius: 8px;
+  padding: 1.6rem 2rem;
+  background: #fafbfd;
+  box-shadow: inset 4px 4px 6px #e6ecf2, inset -4px -4px 6px #ffffff;
+}
+
+legend {
+  font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, serif;
+  font-weight: 700;
+  font-size: 1.3rem;
+  padding: 0 0.5rem;
+  color: #1b263b;
+}
+
+/* Labels */
+.labe {
+  display: flex;
+  flex-direction: column;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #344960;
+}
+
+/* Input, textarea, select */
+.AddHotel input[type="text"],
+.AddHotel input[type="email"],
+.AddHotel input[type="tel"],
+.AddHotel input[type="url"],
+.AddHotel input[type="number"],
+.AddHotel select,
+.AddHotel textarea {
+  margin-top: 0.4rem;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid #b0bec5;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-family: 'Georgia', serif;
+  background-color: white;
+
+  /* Soft shadows for classic look */
+  box-shadow: inset 2px 2px 5px #f0f4f7, inset -2px -2px 5px #ffffff;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.AddHotel input[type="text"]:focus,
+.AddHotel input[type="email"]:focus,
+.AddHotel input[type="tel"]:focus,
+.AddHotel input[type="url"]:focus,
+.AddHotel input[type="number"]:focus,
+.AddHotel select:focus,
+.AddHotel textarea:focus {
+  border-color: #324a91;
+  outline: none;
+  box-shadow: 0 0 6px #324a91aa;
+}
+
+/* textarea */
+textarea {
+  min-height: 4rem;
+  resize: vertical;
+  font-family: 'Georgia', serif;
+}
+
+/* Multiple select */
+select[multiple] {
+  min-height: 10rem;
+  background-color: white;
+  font-family: 'Georgia', serif;
+}
+
+/* File input */
+input[type="file"] {
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+  font-family: 'Georgia', serif;
+  cursor: pointer;
+}
+
+/* Drag and drop container */
+[role="dialog"] div[style*="dashed"] {
+  background-color: #e9f0fc;
+  color: #324a91;
+  font-weight: 600;
+  border-color: #324a91;
+  border-radius: 10px;
+}
+
+/* File list in image upload */
+ul {
+  list-style-type: disc;
+  margin: 0;
+  padding-left: 1.5rem;
+  max-height: 150px;
+  overflow-y: auto;
+  color: #222e50;
+}
+
+/* Buttons */
+.butt[type="submit"],
+.butt[type="button"] {
+  font-family: 'Georgia', serif;
+  font-weight: 700;
+  font-size: 1rem;
+  border-radius: 25px;
+  border: none;
+  padding: 0.6rem 1.8rem;
+  cursor: pointer;
+  box-shadow: 0 6px 15px rgba(50, 74, 145, 0.25);
+  transition: background-color 0.3s ease, color 0.3s ease;
+  user-select: none;
+}
+
+/* Primary submit button */
+.butt[type="submit"] {
+  background-color: #324a91;
+  color: #f0f3f7;
+  margin-right: 1rem;
+}
+
+.butt[type="submit"]:hover,
+.butt[type="submit"]:focus {
+  background-color: #1e2f66;
+  outline: none;
+}
+
+/* Cancel button */
+.butt[type="button"] {
+  background-color: #d1d5db;
+  color: #2c2f34;
+  box-shadow: none;
+  border: 1px solid #aaa;
+}
+
+.butt[type="button"]:hover,
+.butt[type="button"]:focus {
+  background-color: #b0b4bc;
+  outline: none;
+}
+
+/* Responsive */
+@media (max-width: 720px) {
+  .modal {
+    padding: 1rem 1rem;
+    width: 95vw;
+    max-height: 90vh;
+  }
+
+  fieldset {
+    padding: 1rem 1rem;
+  }
+}

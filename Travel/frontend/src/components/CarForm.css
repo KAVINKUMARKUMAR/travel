@@ -1,0 +1,193 @@
+/* Container padding */
+.form-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  background: #f9f9f9; /* light grey background */
+  padding: 24px;
+  border-radius: 12px;
+}
+
+/* Two/three column grids */
+.form-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.form-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+/* Each form field */
+.form-group {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Input and select styles */
+.form-group input,
+.form-group select,
+.form-group textarea {
+  background: white;
+  border: none;
+  outline: none;
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 14px;
+  color: #333;
+  box-shadow: 0 0 0 1px #ddd;
+  transition: all 0.3s ease;
+  width: 100%;
+}
+
+/* Placeholder label animation */
+.form-group label {
+  margin-top: 6px;
+  font-size: 13px;
+  color: #666;
+  transition: color 0.25s ease;
+}
+
+/* Hover effect for inputs/selects */
+.form-group input:hover,
+.form-group select:hover,
+.form-group textarea:hover {
+  background: #fff;
+  box-shadow: 0 0 0 2px #2f58d5, 0px 2px 8px rgba(0,0,0,0.08);
+}
+
+/* Focused input style */
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  box-shadow: 0 0 0 2px #2f58d5;
+  background: #fff;
+}
+
+/* Checkbox styling */
+.form-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.form-checkbox input[type="checkbox"] {
+  accent-color: #2f58d5;
+  transform: scale(1.2);
+}
+
+/* File upload styles */
+.form-file {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.file-label {
+  font-weight: 500;
+  font-size: 14px;
+  color: #444;
+}
+
+input[type="file"] {
+  background: none;
+  border: none;
+  font-size: 14px;
+}
+
+/* Image preview styles */
+.img-preview {
+  width: 100%;
+  max-width: 180px;
+  height: auto;
+  border-radius: 8px;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.img-preview:hover {
+  transform: scale(1.05);
+}
+
+.img-preview-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Buttons */
+.btn-primary {
+  background: #2f58d5;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.btn-primary:hover {
+  background: #1e3fa9;
+  transform: translateY(-1px);
+  box-shadow: 0px 3px 6px rgba(0,0,0,0.2);
+}
+/* Drag and Drop container style */
+.drag-drop-zone {
+  width: 100%;
+  min-height: 150px;
+  border: 3px dashed #2f58d5;
+  border-radius: 12px;
+  background-color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #2f58d5;
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+  position: relative;
+  user-select: none;
+}
+
+.drag-drop-zone:hover,
+.drag-drop-zone.dragover {
+  background-color: #e6f0ff;
+  border-color: #1a3ca8;
+  box-shadow: 0 0 8px #1a3ca8;
+}
+
+.drag-drop-zone input[type="file"] {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+}
+
+/* Optional icon or text inside the drop zone */
+.drag-drop-text {
+  pointer-events: none;
+  text-align: center;
+  user-select: none;
+}
+
+/* Keyframes for slide-in-left */
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0.7;
+  }
+  to {
+    transform: translateX(0%);
+    opacity: 1;
+  }
+}

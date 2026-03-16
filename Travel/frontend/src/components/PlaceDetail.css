@@ -1,0 +1,338 @@
+.navbar-slider-wrapper {
+  width: 100%;
+  overflow: hidden;
+  background: #000;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0);
+}
+
+.navbar-slider-track {
+  display: flex;
+  height: 100%;
+  transition: transform 0.7s ease-in-out;
+}
+
+.place-detail-page {
+  padding-top: 40px; /* same as navbar height */
+}
+
+
+.navbar-slider-slide {
+  flex: 0 0 100%;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  height: 100%; /* full height of wrapper */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.navbar-slider-slide::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.281);
+  z-index: 1;
+}
+
+.navbar-slide-content {
+  position: relative;
+  z-index: 2;
+  color: white;
+  text-align: center;
+  max-width: 900px;
+  padding: 0 20px;
+}
+
+.navbar-slide-name {
+  font-size: 4.5rem;
+  margin-bottom: 24px;
+  font-family: Impact, Haettenschweiler, 'Franklin Gothic Bold',
+    'Arial Black', sans-serif;
+  text-align: center;
+}
+
+.navbar-slide-desc {
+  max-width: 600px;
+  font-size: 1.2rem;
+  line-height: 1.5;
+  margin-bottom: 32px;
+  text-align: center;
+}
+.place-card {
+  position: relative;
+  width: 270px;
+  height: 340px;
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: #000; /* dark bg fallback */
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+  flex-shrink: 0;
+  margin: 30px 20px 0;
+}
+
+.place-card:hover {
+  transform: scale(1.03);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+/* 🖼️ Full-Size Image */
+.place-image {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  background-size: cover;
+  background-position: center;
+  filter: brightness(40%);
+  transition: filter 0.4s ease;
+  z-index: 1;
+}
+
+.place-card:hover .place-image {
+  filter: brightness(100%);
+}
+
+/* 🌓 Overlay Gradient for text at bottom */
+.overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 20px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.459), rgba(0, 0, 0, 0.2));
+  color: white;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: 100%;
+}
+
+/* 📝 Place Info */
+.place-name {
+  font-size: 1.4rem;
+  font-weight: bold;
+  margin-bottom: -29px;
+  margin-top: 400px;
+}
+
+.place-description {
+  font-size: 0.95rem;
+  font-style: italic;
+  color: #cfcfcf;
+  margin-top: 30px;
+}
+
+/* 🏷️ Tags */
+.place-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.place-tag {
+  background-color: rgba(255, 255, 255, 0.2);
+  color: #fff;
+  padding: 6px 10px;
+  font-size: 0.8rem;
+  border-radius: 50px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  transition: all 0.3s ease;
+}
+
+.place-tag:hover {
+  background-color: #ffd700;
+  color: black;
+  border-color: #ffd700;
+}
+
+/* (Optional) Category Label Tag */
+.place-label {
+  position: absolute;
+  top: 12px;
+  left: 16px;
+  background: #ffd700;
+  color: black;
+  font-weight: bold;
+  font-size: 0.85rem;
+  padding: 5px 10px;
+  border-radius: 6px;
+  z-index: 3;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.tourist-places-container {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 0 20px;
+  text-align: center;
+}
+
+.container-title {
+  font-size: 2rem;
+  font-weight: bold;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.places-cards-row {
+  display: flex;
+  overflow-x: auto;
+  gap: 20px;
+  padding-bottom: 20px;
+  scrollbar-width: thin;
+  scrollbar-color: #ffd700 #ddd;
+
+  justify-content: flex-start; /* Align children starting from left */
+  align-items: flex-start;
+}
+
+.places-cards-row::-webkit-scrollbar {
+  height: 8px;
+}
+
+.places-cards-row::-webkit-scrollbar-thumb {
+  background-color: #ffd700;
+  border-radius: 4px;
+}
+
+.places-cards-row::-webkit-scrollbar-track {
+  background: #ddd;
+}
+
+/* Card styles */
+
+.place-card {
+  position: relative;
+  width: 270px;
+  height: 340px;
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: #000;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+  flex-shrink: 0;
+  margin: 30px 20px 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.place-card:hover {
+  transform: scale(1.03);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+.place-image {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  filter: brightness(40%);
+  transition: filter 0.4s ease;
+  z-index: 1;
+}
+
+.place-image {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  filter: brightness(40%);
+  transition: filter 0.4s ease;
+  z-index: 1;
+}
+
+.place-card:hover .place-image {
+  filter: brightness(100%);
+}
+
+.overlay {
+  position: relative;  /* Change from absolute to relative to take space */
+  /* Optional: if absolute, needs explicit height */
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.46), rgba(0, 0, 0, 0.2));
+  color: white;
+  z-index: 2;
+  padding: 16px 20px;
+  /* Make overlay take space so description shows */
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 120px; /* enough for text, adjust as needed */
+}
+
+.place-name {
+  font-size: 1.4rem;
+  font-weight: bold;
+  margin: 0;
+  /* remove negative margins */
+}
+
+.place-description {
+  font-size: 0.95rem;
+  font-style: italic;
+  color: #cfcfcf;
+  margin-top: 8px;
+  /* Adjust overflow settings for multiline text */
+  overflow: visible;
+  display: block;
+  -webkit-line-clamp: none;
+  -webkit-box-orient: vertical;
+  text-overflow: clip;
+  white-space: normal;
+}
+.services-options-container {
+  max-width: 900px;
+  margin: 60px auto 40px;
+  padding: 0 20px;
+  text-align: center;
+}
+
+.options-row {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  gap: 30px;
+  margin-top: 20px;
+}
+
+.service-option-card {
+  background-color: #222;
+  color: #fff;
+  width: 160px;
+  height: 160px;
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(255, 215, 0, 0.4);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  user-select: none;
+}
+
+.service-option-card:hover,
+.service-option-card:focus {
+  background-color: #ffd700;
+  color: #222;
+  box-shadow: 0 6px 20px rgba(255, 215, 0, 0.8);
+  outline: none;
+}
+
+.service-icon {
+  font-size: 3.5rem;
+  margin-bottom: 12px;
+}
+
+.service-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin: 0;
+}

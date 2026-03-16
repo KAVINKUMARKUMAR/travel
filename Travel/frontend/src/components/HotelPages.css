@@ -1,0 +1,433 @@
+/* Container */
+.hotels-container {
+    max-width: 1521px;
+    padding: 70px 40px 10px 40px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #fffde7;
+}
+
+
+
+.hotels-grid {
+  display: grid; /* Enable CSS Grid */
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 16px;     /* Space between cards */
+}
+
+.hotels-list{
+  width:80vw;
+}
+
+/* Top row with state info (left) and sort (right) */
+.top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 10px;
+  flex-wrap: wrap; /* allow wrap for small screens */
+  gap: 10px;
+}
+
+/* Left side: state + available rooms */
+.state-rooms {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* State name styling */
+.state-name {
+  font-weight: bold;
+  font-size: 22px;
+  color: #333;
+  user-select: none;
+}
+
+/* Available rooms badge */
+.rooms-badge {
+  background-color: #fff5d2;
+  color: #facc15;
+  font-weight: 600;
+  font-size: 14px;
+  border-radius: 12px;
+  padding: 4px 10px;
+  user-select: none;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  white-space: nowrap;
+}
+
+.sort-label {
+  font-weight: 500;
+  margin-right: 8px;
+  font-size: 14px;
+  color: #333;
+}
+
+.sort-select {
+  padding: 8px 12px;
+  border: none; /* remove border */
+  border-radius: 6px; /* smooth rounded corners */
+  outline: none; /* no blue outline on focus */
+  background-color: #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1); /* subtle box shadow */
+  font-size: 14px;
+  color: #333;
+  cursor: pointer;
+  transition: box-shadow 0.2s ease;
+}
+
+.sort-select:focus {
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15); /* stronger shadow on focus */
+}
+
+.sort-select option {
+  background-color: #fff;
+  color: #333;
+  padding: 8px;
+  border-radius: 5px;
+}
+
+
+
+.content-wrapper {
+  display: flex;
+  gap: 24px;
+  margin-top: 24px;
+}
+
+/* Filters sidebar container */
+.filters-sidebar {
+  flex-basis: 20vw;
+  max-width: 300px;
+  height: 100vh;
+  background: #fff;
+  padding: 24px 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  user-select: none;
+  overflow-y: auto;
+  scrollbar-width: none;          /* Firefox */
+}
+
+.filters-sidebar::-webkit-scrollbar {
+  width: 0; /* Hide scrollbar by default */
+}
+
+.filters-sidebar:hover::-webkit-scrollbar {
+  width: 8px; /* Show scrollbar on hover */
+}
+
+/* Optional: Style the scrollbar when visible */
+.filters-sidebar:hover::-webkit-scrollbar-thumb {
+  background: #d8d8d8;
+  border-radius: 6px;
+}
+
+
+
+/* Filter panel heading */
+.filters-sidebar h2 {
+  font-size: 26px;
+  font-weight: 700;
+  margin-bottom: 24px;
+  color: #222;
+  border-bottom: 2px solid #facc15; /* nice yellow underline */
+  padding-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Filter category groups */
+.filter-category {
+  margin-bottom: 28px;
+}
+
+/* Category heading */
+.filter-category h3 {
+  font-weight: 600;
+  font-size: 18px;
+  margin-bottom: 16px;
+  color: #444;
+  text-transform: capitalize;
+  border-left: 4px solid #facc15;
+  padding-left: 10px;
+  user-select: none;
+}
+
+/* Filter toggle row */
+.filter-toggle {
+  display: flex;
+  align-items: center;
+  margin-bottom: 14px;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+  padding: 6px 10px;
+  border-radius: 8px;
+}
+
+.filter-toggle:hover {
+  background-color: #fff8db; /* very subtle yellow highlight */
+}
+
+/* Label with spacing */
+.filter-labels {
+  flex-grow: 1;
+  font-size: 15px;
+  color: #333;
+  user-select: none;
+  /* position to the right of switch */
+}
+
+/* Hide native checkbox */
+.filter-switch {
+  position: relative;
+  width: 32px;          /* reduce from 42px */
+  height: 18px;         /* reduce from 24px */
+  -webkit-appearance: none;
+  background: #e5e7eb;
+  outline: none;
+  border-radius: 18px;  /* match height */
+  box-shadow: inset 0 0 5px rgba(0,0,0,0.15);
+  cursor: pointer;
+  transition: background 0.3s ease;
+  margin-right: 12px;
+  flex-shrink: 0;
+}
+/* The toggle knob */
+.filter-switch::before {
+  content: "";
+  position: absolute;
+  top: 1.5px;            /* adjust to center vertically */
+  left: 1.5px;           /* slightly smaller offset */
+  width: 15px;           /* reduce from 20px */
+  height: 15px;          /* reduce from 20px */
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+  transition: 0.3s;
+}
+
+/* Checked state styles */
+.filter-switch:checked {
+  background: #facc15; /* bright yellow */
+  box-shadow: inset 0 0 8px rgba(250, 204, 21, 0.7);
+}
+
+.filter-switch:checked::before {
+  left: calc(100% - 17px);  /* adjusted for smaller width */
+}
+
+/* Accessibility: keyboard focus outline */
+.filter-switch:focus-visible {
+  outline: 2px solid #facc15;
+  outline-offset: 2px;
+}
+
+
+.filter-toggle {
+  padding: 4px 8px;    /* adjust padding for tighter layout */
+  margin-bottom: 12px; /* slightly less vertical spacing */
+}
+/* Responsive adjustments */
+@media (max-width: 900px) {
+  .filters-sidebar {
+    max-width: 100%;
+    flex-basis: auto;
+    margin-bottom: 24px;
+  }
+}
+.hotel-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  background-color: #ffffff;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+  overflow: hidden;
+  max-width: 320px;
+  margin: 0 auto 24px auto;
+  cursor: pointer;
+  transition: box-shadow 0.3s ease;
+  user-select: none;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.hotel-card:hover {
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+}
+
+.hotel-card-left {
+  position: relative;
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+  border-bottom: 1px solid #eee;
+  border-top-left-radius: 16px;
+  border-top-right-radius: 16px;
+}
+
+.hotel-thumbnail {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+  border-top-left-radius: 16px;
+  border-top-right-radius: 16px;
+}
+
+.hotel-card:hover .hotel-thumbnail {
+  transform: scale(1.07);
+}
+
+.favorite-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-size: 28px;            /* size of heart */
+  background: transparent;     /* no background */
+  padding: 0;                 /* no padding */
+  border: none;               /* no border */
+  color: #e0245e;             /* heart color */
+  cursor: pointer;
+  user-select: none;
+  outline-offset: 2px;
+  box-shadow: none;           /* remove any shadow */
+  filter: none;               /* remove filter if any */
+  transition: transform 0.2s ease;
+}
+
+.favorite-btn:hover {
+  transform: scale(1.2);      /* optional hover scale */
+  background: transparent;    /* keep background transparent on hover */
+}
+
+.favorite-btn.favorited {
+  color: #e0245e;             /* filled heart color */
+}
+
+
+.hotel-card-right {
+  padding: 18px 22px;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: #fafafa;
+  border-bottom-left-radius: 16px;
+  border-bottom-right-radius: 16px;
+}
+
+.hotel-names {
+  font-size: 20px;
+  font-weight: 700;
+  color: #222222;
+  margin: 0 0 10px 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  user-select: text;
+}
+
+.hotel-ratings-reviews {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  color: #555555;
+  margin-bottom: 12px;
+  user-select: none;
+}
+
+.stars {
+  font-size: 17px;
+  color: #f5b50a;
+  user-select: none;
+  line-height: 1;
+}
+
+.review-count {
+  font-style: italic;
+  font-size: 13px;
+  color: #777777;
+}
+
+.hotel-location {
+  font-size: 15px;
+  color: #666666;
+  margin-bottom: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  user-select: text;
+}
+
+.bottom-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.hotel-price {
+  font-weight: 800;
+  font-size: 18px;
+  color: #facc15;
+  user-select: none;
+  flex: 1 1 auto;
+  min-width: 110px;
+}
+
+.show-details-btn {
+  flex: 1 1 auto;
+  background-color: #facc15;
+  border: none;
+  color: white;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  user-select: none;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.show-details-btn:hover {
+  background-color: #005fa3;
+}
+
+/* Responsive tweaks for smaller screens */
+@media (max-width: 768px) {
+  .hotel-card {
+    max-width: 100%;
+    margin-bottom: 20px;
+  }
+
+  .hotel-card-left {
+    height: 160px;
+  }
+
+  .hotel-name {
+    font-size: 18px;
+  }
+
+  .hotel-price {
+    font-size: 16px;
+  }
+
+  .show-details-btn {
+    padding: 12px 0;
+    font-size: 16px;
+  }
+
+  .bottom-row {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+
+
